@@ -1,0 +1,57 @@
+appId: com.babymonster.desktop
+productName: BABYMONSTER
+copyright: Copyright (c) BABYMONSTER Desktop Operator
+
+directories:
+  output: release/build-artifacts
+  buildResources: assets/icons
+
+asar: true
+asarUnpack:
+  - "**/*.node"
+
+files:
+  - "dist/**/*"
+  - "dist-electron/**/*"
+  - "assets/icons/**/*"
+  - "package.json"
+  - "!node_modules/**/{README.md,README,readme.md,CHANGELOG.md,*.ts,*.map}"
+  - "!**/*.test.ts"
+  - "!.env"
+  - "!.env.*"
+  - "!data/**"
+  - "!workspace/**"
+  - "!release/**"
+  - "!.playwright-cli/**"
+
+extraResources:
+  - from: "assets/icons"
+    to: "assets/icons"
+  - from: ".env.example"
+    to: ".env.example"
+
+win:
+  icon: assets/icons/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  requestedExecutionLevel: asInvoker
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: BABYMONSTER
+  installerIcon: assets/icons/icon.ico
+  uninstallerIcon: assets/icons/icon.ico
+  deleteAppDataOnUninstall: false
+  artifactName: BABYMONSTER-Setup.exe
+
+portable:
+  artifactName: BABYMONSTER-Portable.exe

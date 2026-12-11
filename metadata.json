@@ -1,0 +1,10 @@
+{
+  "name": "BABYMONSTER",
+  "description": "Autonomous Windows desktop AI operator powered by Gemini reasoning, structured UI Automation, voice interaction, and local SQLite memory.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

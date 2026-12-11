@@ -1,0 +1,35 @@
+{
+  "application": "BABYMONSTER",
+  "version": "1.0.0",
+  "targetPlatform": "Windows 11 x64",
+  "runtimeDependencies": {
+    "@google/genai": "^3.9.0",
+    "better-sqlite3": "^13.2.0",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "zod": "^4.6.7"
+  },
+  "windowsPackagingDependencies": {
+    "electron": "latest",
+    "electron-builder": "latest",
+    "@electron/rebuild": "latest",
+    "playwright-core": "latest"
+  },
+  "optionalForgeDependencies": {
+    "@electron-forge/cli": "latest",
+    "@electron-forge/maker-squirrel": "latest",
+    "@electron-forge/maker-zip": "latest",
+    "@electron-forge/shared-types": "latest"
+  },
+  "buildEntryPoints": {
+    "electronMain": "dist-electron/main.cjs",
+    "electronPreload": "dist-electron/preload.cjs",
+    "rendererHtml": "dist/index.html",
+    "windowsIcon": "assets/icons/icon.ico",
+    "trayIcon": "assets/icons/tray.png"
+  }
+}
